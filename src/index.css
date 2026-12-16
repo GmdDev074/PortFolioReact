@@ -735,9 +735,43 @@ body::-webkit-scrollbar {
   -webkit-backdrop-filter: none;
 }
 
-footer { background: hsl(225 12% 10%) !important; }
-.dark footer { background: hsl(225 12% 8%) !important; }
+.portfolio-footer {
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+}
 
 @media (prefers-reduced-motion: reduce) {
   .glass-card-hover:hover { transform: none; }
+}
+
+
+/* Final palette alignment: keep every surface tied to the active theme. */
+.glass-section {
+  background:
+    radial-gradient(
+      900px circle at 8% 0%,
+      hsl(var(--primary) / 0.035),
+      transparent 58%
+    ),
+    hsl(var(--background));
+}
+
+.glass-nav-shell > .pointer-events-none {
+  display: none !important;
+}
+
+.glass-card-hover:hover {
+  border-color: hsl(var(--primary) / 0.35);
+  box-shadow: 0 12px 28px -24px hsl(var(--foreground) / 0.55);
+}
+
+.project-card-featured {
+  background: hsl(var(--card));
+  border-color: hsl(var(--primary) / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card-hover:hover {
+    transform: none;
+  }
 }
