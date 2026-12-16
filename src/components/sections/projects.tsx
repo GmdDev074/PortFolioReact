@@ -117,7 +117,7 @@ function ProjectCard({
               )}
             </div>
 
-            <p className="mb-2 line-clamp-3 text-[11px] leading-relaxed text-muted-foreground sm:line-clamp-4 sm:text-xs">
+            <p className="mb-2 line-clamp-3 text-xs leading-relaxed text-muted-foreground sm:line-clamp-4 sm:text-sm">
               {project.description ?? project.tagline}
             </p>
 
@@ -126,7 +126,7 @@ function ProjectCard({
                 {project.tech.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-primary/20 bg-primary/10 px-1.5 py-0.5 text-[8px] font-medium text-primary sm:text-[9px]"
+                    className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[9px] font-medium text-primary sm:text-[10px]"
                   >
                     {tag}
                   </span>
@@ -139,10 +139,10 @@ function ProjectCard({
                 type="button"
                 onClick={openDetail}
                 className={cn(
-                  "inline-flex items-center gap-0.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-200",
+                  "inline-flex items-center gap-0.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-200",
                   featured
                     ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "border border-white/10 bg-white/[0.04] text-foreground hover:border-primary/35 hover:bg-primary/10"
+                    : "border border-border bg-secondary/70 text-foreground hover:border-primary/35 hover:bg-primary/10"
                 )}
               >
                 Explore
