@@ -667,6 +667,9 @@ body::-webkit-scrollbar {
 
 .glass-section { background: hsl(var(--background)); }
 
+.ambient-blob,
+.ambient-blob-delayed { display: none !important; }
+
 .atmosphere-mesh,
 .atmosphere-mesh-secondary,
 .atmosphere-grain,
