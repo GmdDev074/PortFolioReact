@@ -105,7 +105,7 @@ export function Hero() {
               className="mb-4 font-display text-4xl font-bold tracking-tight sm:mb-5 sm:text-5xl md:text-6xl xl:text-7xl"
             >
               <span className="block text-foreground">{Constants.PERSONAL.name}</span>
-              <span className="mt-1 block bg-gradient-to-r from-primary via-primary to-primary/55 bg-clip-text text-transparent">
+              <span className="mt-1 block text-primary">
                 {Constants.HERO.titleHighlight}
               </span>
             </motion.h1>
