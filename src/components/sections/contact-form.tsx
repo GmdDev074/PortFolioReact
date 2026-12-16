@@ -163,10 +163,10 @@ export function ContactForm() {
   }
 
   const fieldClass = cn(
-    "w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-foreground",
-    "placeholder:text-muted-foreground/70 outline-none transition-[border-color,box-shadow,background-color] duration-200",
-    "focus:border-primary/45 focus:bg-white/[0.06] focus:ring-2 focus:ring-primary/20",
-    "dark:border-white/10"
+    "w-full min-h-11 rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground shadow-sm",
+    "placeholder:text-muted-foreground/85 outline-none transition-[border-color,box-shadow,background-color] duration-200",
+    "hover:border-primary/35 focus:border-primary focus:bg-background focus:ring-2 focus:ring-primary/20",
+    "disabled:cursor-not-allowed disabled:opacity-60"
   )
 
   const labelClass = "mb-1.5 block text-xs font-semibold tracking-wide text-foreground"
@@ -265,7 +265,7 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:mt-6 sm:p-4">
+      <div className="mt-5 rounded-xl border border-border bg-secondary/35 p-3 sm:mt-6 sm:p-4">
         <p className="mb-1 text-xs font-semibold tracking-wide text-foreground">
           Your links <span className="font-normal text-muted-foreground">(optional)</span>
         </p>

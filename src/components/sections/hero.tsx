@@ -9,7 +9,6 @@ import {
 import { FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Magnetic } from "@/components/motion/magnetic"
-import { Atmosphere } from "@/components/motion/atmosphere"
 import { PhoneFrame } from "@/components/ui/phone-frame"
 import { Constants } from "@/lib/constants"
 import { projects } from "@/data/projects"
@@ -40,10 +39,6 @@ export function Hero() {
   const springX = useSpring(mouseX, { stiffness: 50, damping: 22, mass: 0.4 })
   const springY = useSpring(mouseY, { stiffness: 50, damping: 22, mass: 0.4 })
 
-  const blobOneX = useTransform(springX, [-0.5, 0.5], [-5, 5])
-  const blobOneY = useTransform(springY, [-0.5, 0.5], [-5, 5])
-  const blobTwoX = useTransform(springX, [-0.5, 0.5], [10, -10])
-  const blobTwoY = useTransform(springY, [-0.5, 0.5], [8, -8])
   const stageX = useTransform(springX, [-0.5, 0.5], [-8, 8])
   const stageY = useTransform(springY, [-0.5, 0.5], [-6, 6])
 
@@ -87,7 +82,6 @@ export function Hero() {
       onMouseMove={handleMouseMove}
       className="relative flex min-h-screen items-center overflow-hidden glass-section pb-24 pt-20 sm:pt-24 lg:pb-8"
     >
-      <Atmosphere tone="hero" />
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12 xl:gap-16">
@@ -105,7 +99,7 @@ export function Hero() {
               className="mb-4 font-display text-4xl font-bold tracking-tight sm:mb-5 sm:text-5xl md:text-6xl xl:text-7xl"
             >
               <span className="block text-foreground">{Constants.PERSONAL.name}</span>
-              <span className="mt-1 block bg-gradient-to-r from-primary via-primary to-primary/55 bg-clip-text text-transparent">
+              <span className="mt-1 block text-primary">
                 {Constants.HERO.titleHighlight}
               </span>
             </motion.h1>
@@ -199,18 +193,6 @@ export function Hero() {
                   )}
                   aria-label={`Open ${showcase.name} case study`}
                 >
-                  {!prefersReduced && (
-                    <motion.span
-                      aria-hidden
-                      className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-primary/20 blur-3xl"
-                      animate={{ opacity: [0.25, 0.45, 0.25] }}
-                      transition={{
-                        duration: 5.5,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                    />
-                  )}
                   <PhoneFrame size="lg" className="shadow-[0_40px_80px_-30px_rgba(15,23,42,0.75)]">
                     <img
                       src={showcaseShots[0]}
@@ -228,20 +210,6 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <motion.div
-          className="ambient-blob absolute -right-40 -top-40 h-80 w-80 rounded-full bg-primary/[0.1] blur-3xl dark:bg-primary/[0.07]"
-          style={canParallax ? { x: blobOneX, y: blobOneY } : undefined}
-        />
-        <motion.div
-          className="ambient-blob-delayed absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-primary/[0.1] blur-3xl dark:bg-primary/[0.07]"
-          style={canParallax ? { x: blobTwoX, y: blobTwoY } : undefined}
-        />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background via-background/50 to-transparent lg:h-24"
-        />
-      </div>
     </section>
   )
 }

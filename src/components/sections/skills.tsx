@@ -126,7 +126,7 @@ export function Skills() {
         </StaggerContainer>
 
         <SectionReveal className="mb-8 overflow-visible sm:mb-10">
-          <h3 className="mb-4 text-center text-lg font-bold text-black dark:text-white sm:mb-5 sm:text-xl md:text-2xl">
+          <h3 className="mb-4 text-center text-lg font-bold text-foreground sm:mb-5 sm:text-xl md:text-2xl">
             {Constants.SKILLS_SECTION.toolsIUse}
           </h3>
 

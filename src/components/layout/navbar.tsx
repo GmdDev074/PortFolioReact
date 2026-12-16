@@ -31,9 +31,9 @@ function GlassIconButton({
       aria-label={label}
       className={cn(
         "group inline-flex h-9 w-9 items-center justify-center rounded-full",
-        "border border-white/10 bg-white/[0.04] text-foreground",
+        "border border-border bg-secondary/70 text-foreground",
         "transition-[transform,background-color,border-color] duration-200 ease-out",
-        "hover:-translate-y-0.5 hover:scale-[1.03] hover:border-primary/30 hover:bg-white/[0.08]",
+        "hover:-translate-y-0.5 hover:scale-[1.03] hover:border-primary/40 hover:bg-accent",
         "dark:border-white/10 dark:bg-white/[0.05]"
       )}
     >
@@ -195,7 +195,7 @@ export function Navbar() {
                 layoutId={opts?.bottom ? "nav-bottom-pill" : "nav-glass-pill"}
                 className={cn(
                   "absolute inset-0 -z-10 rounded-full",
-                  "bg-white/10 shadow-[0_0_0_1px_hsl(221_83%_70%/0.18),0_0_18px_-6px_hsl(221_83%_60%/0.4)] dark:bg-white/[0.08]"
+                  "bg-primary/10 shadow-[0_0_0_1px_hsl(var(--primary)/0.16)]"
                 )}
                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
               />
@@ -260,17 +260,17 @@ export function Navbar() {
                 }}
                 className={cn(
                   "group inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-semibold tracking-tight xl:text-base",
-                  "border border-white/10 bg-white/[0.06] dark:bg-white/[0.07]",
+                  "border border-border bg-secondary/70",
                   "transition-[transform,color,background-color,border-color,box-shadow] duration-200 ease-out",
                   "hover:border-transparent hover:bg-primary hover:text-primary-foreground",
-                  "hover:shadow-[0_0_24px_-8px_hsl(221_83%_53%/0.85)]",
+                  "hover:shadow-[0_8px_20px_-14px_hsl(var(--primary)/0.55)]",
                   "active:scale-[0.98]"
                 )}
               >
                 <span className="transition-colors duration-200 group-hover:text-primary-foreground">
                   {Constants.PERSONAL.name.split(" ")[0]}
                 </span>
-                <span className="text-primary/80 transition-colors duration-200 group-hover:text-primary-foreground">
+                <span className="text-primary transition-colors duration-200 group-hover:text-primary-foreground">
                   {Constants.PERSONAL.name.split(" ").slice(1).join(" ")}
                 </span>
               </a>
@@ -292,7 +292,7 @@ export function Navbar() {
                 <Button
                   onClick={() => scrollToSection("#contact")}
                   size="sm"
-                  className="group gap-1.5 px-3.5 text-xs shadow-[0_0_24px_-8px_hsl(221_83%_53%/0.8)] xl:text-sm"
+                  className="group gap-1.5 px-3.5 text-xs shadow-sm xl:text-sm"
                 >
                   {Constants.HERO.secondaryButton}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -333,7 +333,7 @@ export function Navbar() {
               <span className="transition-colors group-hover:text-primary-foreground">
                 {Constants.PERSONAL.name.split(" ")[0]}
               </span>
-              <span className="text-primary/80 transition-colors group-hover:text-primary-foreground/90">
+              <span className="text-primary transition-colors group-hover:text-primary-foreground/90">
                 {Constants.PERSONAL.name.split(" ").slice(1).join(" ")}
               </span>
             </a>

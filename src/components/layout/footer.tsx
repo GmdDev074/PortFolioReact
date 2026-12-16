@@ -11,10 +11,10 @@ const iconMap = {
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-slate-950 py-12 text-slate-50 sm:py-16 lg:pb-16 pb-28">
+    <footer className="portfolio-footer relative overflow-hidden border-t border-border py-12 text-foreground sm:py-16 lg:pb-16 pb-28">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_circle_at_20%_0%,hsl(221_83%_53%/0.12),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_circle_at_20%_0%,hsl(var(--primary)/0.06),transparent_55%)]"
       />
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
         <div className="mb-6 grid grid-cols-1 gap-6 sm:mb-8 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
@@ -22,7 +22,7 @@ export function Footer() {
             <h3 className="mb-3 text-xl font-bold sm:mb-4 sm:text-2xl">
               {Constants.PERSONAL.name}
             </h3>
-            <p className="text-sm text-slate-400 sm:text-base">
+            <p className="text-sm text-muted-foreground sm:text-base">
               {Constants.FOOTER.description}
             </p>
           </FadeIn>
@@ -36,7 +36,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-slate-400 transition-colors duration-200 hover:text-primary sm:text-base"
+                    className="text-sm text-muted-foreground transition-colors duration-200 hover:text-primary sm:text-base"
                   >
                     {link.name}
                   </a>
@@ -58,7 +58,7 @@ export function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="glass-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-50 transition-colors duration-200 hover:border-primary/40 hover:bg-primary"
+                    className="glass-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground transition-colors duration-200 hover:border-primary/40 hover:bg-primary hover:text-primary-foreground"
                     whileHover={{ y: -3 }}
                     whileTap={{ scale: 0.96 }}
                     transition={transition.fast}
@@ -72,7 +72,7 @@ export function Footer() {
           </FadeIn>
         </div>
 
-        <FadeIn className="border-t border-slate-800 pt-6 text-center text-slate-400 sm:pt-8">
+        <FadeIn className="border-t border-border pt-6 text-center text-muted-foreground sm:pt-8">
           <p className="text-xs sm:text-sm">
             &copy; {new Date().getFullYear()} {Constants.PERSONAL.name}.{" "}
             {Constants.FOOTER.allRightsReserved}
